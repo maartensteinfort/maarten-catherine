@@ -45,13 +45,14 @@ section.inv{display:none}
 .strip-t2{display:flex;gap:26px;width:max-content;animation:slide2 70s linear infinite}
 .strip2:hover .strip-t2{animation-play-state:paused}
 @keyframes slide2{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.strip-t2{animation:none}.strip2{overflow-x:auto!important}}
+@media (prefers-reduced-motion:reduce){.strip-t2{animation:none}}
 .pol.ph .img{background:#eef3f9}
 .pol.ph .cap{opacity:.75}
 
 .strip{overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
 .strip::-webkit-scrollbar{display:none}
 .strip-t{animation:none!important}
+.strip.strip2{overflow:hidden!important;cursor:default;touch-action:pan-y}
 
 .pol>video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eef3f9 center/cover}
 
@@ -654,5 +655,6 @@ const step=now=>{const dt=Math.min(now-last,100);last=now;if(!red&&!user&&!hover
 var L=[].slice.call(n.querySelectorAll('a')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
 function act(){var y=innerHeight*.3,k=-1,b=-1e9;S.forEach(function(e,i){if(!e)return;var t=e.getBoundingClientRect().top;if(t<y&&t>b){b=t;k=i}});L.forEach(function(a,i){a.classList.toggle('on',i===k)});}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(act,80)},{passive:true});act()})();</script>
+<script>(function(){var g=document.getElementById('stripG');if(!g)return;function sp(){var w=g.scrollWidth/2;if(w>0)g.style.animationDuration=(w/55).toFixed(1)+'s'}sp();addEventListener('load',sp);addEventListener('resize',sp)})();</script>
 </body>
 </html>
