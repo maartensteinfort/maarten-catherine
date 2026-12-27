@@ -665,5 +665,22 @@ var L=[].slice.call(n.querySelectorAll('a')),S=L.map(function(a){return document
 function act(){var y=innerHeight*.3,k=-1,b=-1e9;S.forEach(function(e,i){if(!e)return;var t=e.getBoundingClientRect().top;if(t<y&&t>b){b=t;k=i}});L.forEach(function(a,i){a.classList.toggle('on',i===k)});}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(act,80)},{passive:true});act()})();</script>
 <script>(function(){var g=document.getElementById('stripG');if(!g)return;function sp(){var w=g.scrollWidth/2;if(w>0)g.style.animationDuration=(w/55).toFixed(1)+'s'}sp();addEventListener('load',sp);addEventListener('resize',sp)})();</script>
+<script>(function(){if(!/(^|\.)maartencatherine\.com$/.test(location.hostname))return;
+var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://maartensteincastle.goatcounter.com/count');document.head.appendChild(g);
+var Q=[],sent={};function ev(n,t){if(sent[n])return;sent[n]=1;var o={path:n,title:t||n,event:true};if(window.goatcounter&&goatcounter.count)goatcounter.count(o);else Q.push(o)}
+var iv=setInterval(function(){if(window.goatcounter&&goatcounter.count){Q.splice(0).forEach(function(o){goatcounter.count(o)});clearInterval(iv)}},500);setTimeout(function(){clearInterval(iv)},60000);
+/* scroll depth */
+function sc(){var h=document.documentElement,p=(scrollY+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(function(x){if(p>=x-(x==100?2:0))ev('scroll-'+x,'Scrolled '+x+'%')})}addEventListener('scroll',sc,{passive:true});
+/* sections reached */
+['weekend','stay','rsvp','know','holiday'].forEach(function(id){var e=document.getElementById(id);if(!e||!('IntersectionObserver'in window))return;new IntersectionObserver(function(es,o){if(es[0].isIntersecting){ev('seen-'+id,'Section seen: '+id);o.disconnect()}},{threshold:.25}).observe(e)});
+/* time on page (visible time only) */
+var t=0,last=Date.now();setInterval(function(){var n=Date.now();if(!document.hidden)t+=n-last;last=n;[[30,'30s'],[60,'1min'],[120,'2min'],[300,'5min'],[600,'10min']].forEach(function(a){if(t>=a[0]*1000)ev('time-'+a[1],'Time on page: '+a[1])})},1000);
+/* clicks */
+document.addEventListener('click',function(e){var x=e.target.closest('[data-id],a[href]');if(!x)return;
+if(x.dataset.id){var n=x.textContent.trim().replace(/\s+/g,' ').slice(0,40);sent['open-'+x.dataset.id]=0;ev('open-'+x.dataset.id,'Opened: '+(n||x.dataset.id));return}
+var h=x.getAttribute('href');if(h.charAt(0)=='#'){sent['nav-'+h.slice(1)]=0;ev('nav-'+h.slice(1),'Clicked: '+h)}else if(/^https?:|^mailto:|^tel:/.test(h)){var k='out-'+h.replace(/^(https?:\/\/|mailto:|tel:)/,'').split(/[\/?]/)[0];sent[k]=0;ev(k,'Link: '+h.slice(0,80))}},true);
+/* RSVP submitted (Tally embed) */
+addEventListener('message',function(e){if(typeof e.data=='string'&&e.data.indexOf('Tally.FormSubmitted')>-1)ev('rsvp-submitted','RSVP submitted')});
+})();</script>
 </body>
 </html>
