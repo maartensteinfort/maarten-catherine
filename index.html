@@ -140,10 +140,10 @@ section.inv{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @font-face{font-family:Hand;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playwrite-nl@5.3.1/files/playwrite-nl-latin-300-normal.woff2) format('woff2');font-weight:100 900;size-adjust:64%;font-display:swap}
 
-.hl.full .hwrap{position:relative}.hl.full .himg{filter:grayscale(.35) opacity(.8)}
-.hl.full .fb{position:absolute;top:14px;left:14px;background:#1d5596;color:#fbf6f2;font:500 13px/1 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.hl .hwrap{position:relative}.hl.full .himg{filter:grayscale(.35) opacity(.8)}
+.hl .fb{position:absolute;top:14px;left:14px;background:#1d5596;color:#fbf6f2;font:500 13px/1 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
 .dl.dlf{background:#1d5596;color:#fbf6f2}
-.bkf[aria-disabled=true]{opacity:.45;pointer-events:none;user-select:none}.bkoff{border:0;padding:0;margin:0;min-width:0}
+.hl.full .bkf{opacity:.45;pointer-events:none;user-select:none}.hl.full .ok-only,.hl:not(.full) .lk-only{display:none!important}.hl:not(.full) .fb{background:#2e7d4f}.bkoff{border:0;padding:0;margin:0;min-width:0}
 .btn.off{cursor:not-allowed}
 .opts li.fav{background:#fff;border:1.5px solid #1d5596;border-radius:14px;padding:14px 14px 14px 10px!important;margin:6px 0 16px!important;box-shadow:0 6px 18px rgba(29,85,150,.08)}
 .opts .favt{display:block;font:500 11.5px/1.2 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d5596;margin-bottom:4px}
@@ -340,14 +340,16 @@ nav a{color:var(--ink);text-decoration:none;padding:6px 0}nav a:hover{color:var(
   <h2>Accommodation</h2>
   <p style="margin:0 0 22px;max-width:68ch">We recommend staying in Vila Nova de Cerveira, <strong>Portugal</strong>, just a 10-minute drive from the wedding venue in Tomiño, over the Spanish border. Tomiño itself is too small to have places to stay. The daily bus picks you up in Vila Nova de Cerveira.</p>
   <div class="stay">
-    <div class="hl full"><div class="hwrap"><img class="himg" src="photos/boega-2.jpg" alt="Boega Hotel, Vila Nova de Cerveira"><span class="fb">Fully booked</span></div>
+    <div class="hl full" id="boega"><div class="hwrap"><img class="himg" src="photos/boega-2.jpg" alt="Boega Hotel, Vila Nova de Cerveira"><span class="fb lk-only">Fully booked</span><span class="fb ok-only">Room reserved for you</span></div>
       <h3><button class="lk big" data-id="a0"><span class="nb sm">B</span>Boega Hotel</button></h3>
       <p style="margin:0;color:var(--soft)">The wedding couple and bridal party are staying here. A 17th-century manor with gardens, a pool and views over the Minho.</p>
       <p class="price">€120–150 <span style="display:block;font:300 16px Jost,sans-serif;color:var(--soft)">per room per night, depending on room size</span></p>
       <p style="margin:0">Group rate. You pay the hotel directly at check-out.</p>
-      <div class="dl dlf">Fully booked</div>
-      <p style="margin:0 0 10px">All our group rooms are taken. Thank you to everyone who booked! Still looking for a place? <a href="#opt-inatel">INATEL Cerveira Hotel</a> in the village centre is our tip now.</p>
-      <form class="bkf" id="bkf" novalidate aria-disabled="true"><fieldset class="bkoff" disabled>
+      <div class="lk-only"><div class="dl dlf">Fully booked</div>
+      <p style="margin:0 0 10px">All our group rooms are taken. Thank you to everyone who booked! Still looking for a place? <a href="#opt-inatel">INATEL Cerveira Hotel</a> in the village centre is our tip now.</p></div>
+      <div class="ok-only"><div class="dl">We kept a room for you: please book soon</div>
+      <p style="margin:0 0 10px">To book, email <strong>reservas@boegahotel.com</strong>. Fill in the form below and we'll write the email for you, with a copy to yourself and to us. Please don't share this link.</p></div>
+      <form class="bkf" id="bkf" novalidate><fieldset class="bkoff" id="bkfs" disabled>
         <div><label for="bn">Name(s)</label><input id="bn" type="text" autocomplete="name" placeholder="e.g. Anna &amp; Tom de Vries"></div>
         <div><label for="be">Your email</label><input id="be" type="email" autocomplete="email"></div>
         <div><label for="ba">Number of adults</label><select id="ba"><option>2</option><option>1</option></select></div>
@@ -358,7 +360,9 @@ nav a{color:var(--ink);text-decoration:none;padding:6px 0}nav a:hover{color:var(
           <label><input type="checkbox" name="n" value="1">Sun 1.8 (wine walk)</label>
         </div></fieldset>
         <div><label for="bx">Anything else? (optional)</label><input id="bx" type="text"></div>
-        <div class="bkb"><span class="btn off" id="bmail" aria-disabled="true">Fully booked</span></div>
+        <div class="bkb lk-only"><span class="btn off" aria-disabled="true">Fully booked</span></div>
+        <div class="bkb ok-only"><a class="btn" id="bmail" href="mailto:reservas@boegahotel.com">Write email to Boega</a><button type="button" class="btn ghost" id="bcopy">Copy email text</button></div>
+        <p class="bkn ok-only" id="bkn" role="status">Doesn't open? Copy the text and send it to reservas@boegahotel.com yourself.</p>
         </fieldset>
       </form>
     </div>
@@ -692,5 +696,9 @@ var h=x.getAttribute('href');if(h.charAt(0)=='#'){sent['nav-'+h.slice(1)]=0;ev('
 /* RSVP submitted (Tally embed) */
 addEventListener('message',function(e){if(typeof e.data=='string'&&e.data.indexOf('Tally.FormSubmitted')>-1)ev('rsvp-submitted','RSVP submitted')});
 })();</script>
+<script>(function(){var K='mc-boega-ok',H='eb0137533ad15e2dd9aee2478c125300ab35f54418a86fed1f038fde51e04a53';function un(){var b=document.getElementById('boega');if(!b)return;b.classList.remove('full');var f=document.getElementById('bkfs');if(f)f.disabled=false}
+try{if(localStorage.getItem(K)===H){un();return}}catch(e){}
+var q=new URLSearchParams(location.search).get('boega');if(!q||!(window.crypto&&crypto.subtle))return;
+crypto.subtle.digest('SHA-256',new TextEncoder().encode('mc-boega:'+q.trim().toLowerCase())).then(function(d){var x=[].map.call(new Uint8Array(d),function(b){return('0'+b.toString(16)).slice(-2)}).join('');if(x===H){un();try{localStorage.setItem(K,H);history.replaceState(null,'',location.pathname+location.hash)}catch(e){}var e=document.getElementById('boega');if(e&&!location.hash)setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'start'})},400)}})})();</script>
 </body>
 </html>
